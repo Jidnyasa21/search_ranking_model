@@ -1,0 +1,855 @@
+{
+  "test": {
+    "bm25": {
+      "ndcg@10": 0.7313920637580116,
+      "mrr@10": 0.6520408163265305,
+      "recall@10": 0.9693877551020408
+    },
+    "reranked": {
+      "ndcg@10": 0.9036255639697554,
+      "mrr@10": 0.8860544217687074,
+      "recall@10": 0.9693877551020408
+    },
+    "query_count": 49,
+    "examples": [
+      {
+        "query": "cooling pillow",
+        "family": "pillow",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "pillow:b": 3,
+          "pillow:pro": 2,
+          "pillow:basic": 1,
+          "pillow:guide": 0
+        }
+      },
+      {
+        "query": "cervical cushion",
+        "family": "pillow",
+        "bm25": 0.9359826917490579,
+        "reranked": 1.0,
+        "grades": {
+          "pillow:a": 3,
+          "pillow:pro": 2,
+          "pillow:basic": 1,
+          "pillow:guide": 0
+        }
+      },
+      {
+        "query": "pillow pillowcase",
+        "family": "pillow",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "pillow:acc": 3
+        }
+      },
+      {
+        "query": "pillow buying guide",
+        "family": "pillow",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "pillow:guide": 3,
+          "pillow:stock": 1
+        }
+      },
+      {
+        "query": "budget pillow",
+        "family": "pillow",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "pillow:basic": 3,
+          "pillow:a": 2,
+          "pillow:b": 1
+        }
+      },
+      {
+        "query": "something cool to sleep on",
+        "family": "pillow",
+        "bm25": 0.7871546029909718,
+        "reranked": 0.7871546029909718,
+        "grades": {
+          "pillow:b": 3,
+          "pillow:pro": 2
+        }
+      },
+      {
+        "query": "pillow for stiff neck not too pricey",
+        "family": "pillow",
+        "bm25": 0.4457633373123725,
+        "reranked": 1.0,
+        "grades": {
+          "pillow:a": 3,
+          "pillow:pro": 1
+        }
+      },
+      {
+        "query": "electric grill",
+        "family": "grill",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "grill:b": 3,
+          "grill:pro": 2,
+          "grill:basic": 1,
+          "grill:guide": 0
+        }
+      },
+      {
+        "query": "travel barbecue",
+        "family": "grill",
+        "bm25": 0.9499797323370371,
+        "reranked": 1.0,
+        "grades": {
+          "grill:a": 3,
+          "grill:pro": 2,
+          "grill:basic": 1,
+          "grill:guide": 0
+        }
+      },
+      {
+        "query": "grill cleaning scraper",
+        "family": "grill",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "grill:acc": 3
+        }
+      },
+      {
+        "query": "grill buying guide",
+        "family": "grill",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "grill:guide": 3,
+          "grill:stock": 1
+        }
+      },
+      {
+        "query": "budget grill",
+        "family": "grill",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "grill:basic": 3,
+          "grill:a": 2,
+          "grill:b": 1
+        }
+      },
+      {
+        "query": "gril for a camping trip",
+        "family": "grill",
+        "bm25": 0.0,
+        "reranked": 0.0,
+        "grades": {
+          "grill:a": 3,
+          "grill:pro": 2
+        }
+      },
+      {
+        "query": "barbecue with no charcoal for my balcony",
+        "family": "grill",
+        "bm25": 0.5240828591646209,
+        "reranked": 0.5388668879616774,
+        "grades": {
+          "grill:b": 3,
+          "grill:pro": 2
+        }
+      },
+      {
+        "query": "short-throw projector",
+        "family": "projector",
+        "bm25": 0.5604014109367775,
+        "reranked": 1.0,
+        "grades": {
+          "projector:b": 3,
+          "projector:pro": 2,
+          "projector:basic": 1,
+          "projector:guide": 0
+        }
+      },
+      {
+        "query": "travel beamer",
+        "family": "projector",
+        "bm25": 0.9721212198129313,
+        "reranked": 1.0,
+        "grades": {
+          "projector:a": 3,
+          "projector:pro": 2,
+          "projector:basic": 1,
+          "projector:guide": 0
+        }
+      },
+      {
+        "query": "projector mount bracket",
+        "family": "projector",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "projector:acc": 3
+        }
+      },
+      {
+        "query": "projector buying guide",
+        "family": "projector",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "projector:guide": 3,
+          "projector:stock": 1
+        }
+      },
+      {
+        "query": "budget projector",
+        "family": "projector",
+        "bm25": 0.5316729265846581,
+        "reranked": 1.0,
+        "grades": {
+          "projector:basic": 3,
+          "projector:a": 2,
+          "projector:b": 1
+        }
+      },
+      {
+        "query": "beamer for a tiny room",
+        "family": "projector",
+        "bm25": 0.41089568461968107,
+        "reranked": 0.44980255436084,
+        "grades": {
+          "projector:b": 3,
+          "projector:pro": 2
+        }
+      },
+      {
+        "query": "portable projector mount",
+        "family": "projector",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "projector:acc": 3
+        }
+      },
+      {
+        "query": "travel kettle",
+        "family": "kettle",
+        "bm25": 0.5341081833693876,
+        "reranked": 1.0,
+        "grades": {
+          "kettle:b": 3,
+          "kettle:pro": 2,
+          "kettle:basic": 1,
+          "kettle:guide": 0
+        }
+      },
+      {
+        "query": "adjustable boiler",
+        "family": "kettle",
+        "bm25": 0.9359826917490579,
+        "reranked": 0.9461356536981058,
+        "grades": {
+          "kettle:a": 3,
+          "kettle:pro": 2,
+          "kettle:basic": 1,
+          "kettle:guide": 0
+        }
+      },
+      {
+        "query": "kettle filter replacement",
+        "family": "kettle",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "kettle:acc": 3
+        }
+      },
+      {
+        "query": "kettle buying guide",
+        "family": "kettle",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "kettle:guide": 3,
+          "kettle:stock": 1
+        }
+      },
+      {
+        "query": "budget kettle",
+        "family": "kettle",
+        "bm25": 0.5275828330658956,
+        "reranked": 1.0,
+        "grades": {
+          "kettle:basic": 3,
+          "kettle:a": 2,
+          "kettle:b": 1
+        }
+      },
+      {
+        "query": "boiler that does not have to reach boiling",
+        "family": "kettle",
+        "bm25": 0.5388668879616774,
+        "reranked": 0.5388668879616774,
+        "grades": {
+          "kettle:a": 3,
+          "kettle:pro": 2
+        }
+      },
+      {
+        "query": "cheap travel kettle",
+        "family": "kettle",
+        "bm25": 0.5218419200435015,
+        "reranked": 0.991474106402634,
+        "grades": {
+          "kettle:b": 3,
+          "kettle:basic": 1,
+          "kettle:pro": 1
+        }
+      },
+      {
+        "query": "hammer drill",
+        "family": "drill",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "drill:b": 3,
+          "drill:pro": 2,
+          "drill:basic": 1,
+          "drill:guide": 0
+        }
+      },
+      {
+        "query": "battery driver",
+        "family": "drill",
+        "bm25": 0.9261946662938199,
+        "reranked": 0.9239941662222116,
+        "grades": {
+          "drill:a": 3,
+          "drill:pro": 2,
+          "drill:basic": 1,
+          "drill:guide": 0
+        }
+      },
+      {
+        "query": "drill replacement bit",
+        "family": "drill",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "drill:acc": 3
+        }
+      },
+      {
+        "query": "drill buying guide",
+        "family": "drill",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "drill:guide": 3,
+          "drill:stock": 1
+        }
+      },
+      {
+        "query": "budget drill",
+        "family": "drill",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "drill:basic": 3,
+          "drill:a": 2,
+          "drill:b": 1
+        }
+      },
+      {
+        "query": "driver for drilling into brick",
+        "family": "drill",
+        "bm25": 0.469514592756915,
+        "reranked": 0.5388668879616774,
+        "grades": {
+          "drill:b": 3,
+          "drill:pro": 2
+        }
+      },
+      {
+        "query": "drill bit to replace the one I lost",
+        "family": "drill",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "drill:acc": 3
+        }
+      },
+      {
+        "query": "slim wallet",
+        "family": "wallet",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "wallet:b": 3,
+          "wallet:pro": 2,
+          "wallet:basic": 1,
+          "wallet:guide": 0
+        }
+      },
+      {
+        "query": "blocking cardholder",
+        "family": "wallet",
+        "bm25": 0.9359826917490579,
+        "reranked": 1.0,
+        "grades": {
+          "wallet:a": 3,
+          "wallet:pro": 2,
+          "wallet:basic": 1,
+          "wallet:guide": 0
+        }
+      },
+      {
+        "query": "wallet wallet chain",
+        "family": "wallet",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "wallet:acc": 3
+        }
+      },
+      {
+        "query": "wallet buying guide",
+        "family": "wallet",
+        "bm25": 0.9828422279067397,
+        "reranked": 1.0,
+        "grades": {
+          "wallet:guide": 3,
+          "wallet:stock": 1
+        }
+      },
+      {
+        "query": "budget wallet",
+        "family": "wallet",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "wallet:basic": 3,
+          "wallet:a": 2,
+          "wallet:b": 1
+        }
+      },
+      {
+        "query": "cardholder for contactless card protection",
+        "family": "wallet",
+        "bm25": 0.5240828591646209,
+        "reranked": 0.6419288461539238,
+        "grades": {
+          "wallet:a": 3,
+          "wallet:pro": 2
+        }
+      },
+      {
+        "query": "thin wallet for a small pocket",
+        "family": "wallet",
+        "bm25": 0.3928407845206848,
+        "reranked": 0.5388668879616774,
+        "grades": {
+          "wallet:b": 3,
+          "wallet:pro": 2
+        }
+      },
+      {
+        "query": "folding desk",
+        "family": "desk",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "desk:b": 3,
+          "desk:pro": 2,
+          "desk:basic": 1,
+          "desk:guide": 0
+        }
+      },
+      {
+        "query": "sit-stand workstation",
+        "family": "desk",
+        "bm25": 0.9220433016555235,
+        "reranked": 1.0,
+        "grades": {
+          "desk:a": 3,
+          "desk:pro": 2,
+          "desk:basic": 1,
+          "desk:guide": 0
+        }
+      },
+      {
+        "query": "desk cable tray",
+        "family": "desk",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "desk:acc": 3
+        }
+      },
+      {
+        "query": "desk buying guide",
+        "family": "desk",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "desk:guide": 3,
+          "desk:stock": 1
+        }
+      },
+      {
+        "query": "budget desk",
+        "family": "desk",
+        "bm25": 0.4759193622888091,
+        "reranked": 1.0,
+        "grades": {
+          "desk:basic": 3,
+          "desk:a": 2,
+          "desk:b": 1
+        }
+      },
+      {
+        "query": "workstation that raises up",
+        "family": "desk",
+        "bm25": 0.5388668879616774,
+        "reranked": 0.5388668879616774,
+        "grades": {
+          "desk:a": 3,
+          "desk:pro": 2
+        }
+      },
+      {
+        "query": "compcat collapsible desk and cable tray",
+        "family": "desk",
+        "bm25": 0.8231817979910552,
+        "reranked": 0.8428282648809379,
+        "grades": {
+          "desk:b": 3,
+          "desk:acc": 2,
+          "desk:pro": 1
+        }
+      }
+    ]
+  },
+  "validation": {
+    "bm25": {
+      "ndcg@10": 0.7936030722332188,
+      "mrr@10": 0.72,
+      "recall@10": 1.0
+    },
+    "reranked": {
+      "ndcg@10": 0.9715960012053303,
+      "mrr@10": 0.968,
+      "recall@10": 1.0
+    },
+    "query_count": 25,
+    "examples": [
+      {
+        "query": "compact umbrella",
+        "family": "umbrella",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "umbrella:b": 3,
+          "umbrella:pro": 2,
+          "umbrella:basic": 1,
+          "umbrella:guide": 0
+        }
+      },
+      {
+        "query": "storm parasol",
+        "family": "umbrella",
+        "bm25": 0.9359826917490579,
+        "reranked": 1.0,
+        "grades": {
+          "umbrella:a": 3,
+          "umbrella:pro": 2,
+          "umbrella:basic": 1,
+          "umbrella:guide": 0
+        }
+      },
+      {
+        "query": "umbrella travel sleeve",
+        "family": "umbrella",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "umbrella:acc": 3
+        }
+      },
+      {
+        "query": "umbrella buying guide",
+        "family": "umbrella",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "umbrella:guide": 3,
+          "umbrella:stock": 1
+        }
+      },
+      {
+        "query": "budget umbrella",
+        "family": "umbrella",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "umbrella:basic": 3,
+          "umbrella:a": 2,
+          "umbrella:b": 1
+        }
+      },
+      {
+        "query": "portable cooler",
+        "family": "cooler",
+        "bm25": 0.5341081833693876,
+        "reranked": 1.0,
+        "grades": {
+          "cooler:b": 3,
+          "cooler:pro": 2,
+          "cooler:basic": 1,
+          "cooler:guide": 0
+        }
+      },
+      {
+        "query": "powered icebox",
+        "family": "cooler",
+        "bm25": 0.9220433016555235,
+        "reranked": 0.9508013338940989,
+        "grades": {
+          "cooler:a": 3,
+          "cooler:pro": 2,
+          "cooler:basic": 1,
+          "cooler:guide": 0
+        }
+      },
+      {
+        "query": "cooler ice pack",
+        "family": "cooler",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "cooler:acc": 3
+        }
+      },
+      {
+        "query": "cooler buying guide",
+        "family": "cooler",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "cooler:guide": 3,
+          "cooler:stock": 1
+        }
+      },
+      {
+        "query": "budget cooler",
+        "family": "cooler",
+        "bm25": 0.4759193622888091,
+        "reranked": 1.0,
+        "grades": {
+          "cooler:basic": 3,
+          "cooler:a": 2,
+          "cooler:b": 1
+        }
+      },
+      {
+        "query": "high-power blender",
+        "family": "blender",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "blender:b": 3,
+          "blender:pro": 2,
+          "blender:basic": 1,
+          "blender:guide": 0
+        }
+      },
+      {
+        "query": "cordless mixer",
+        "family": "blender",
+        "bm25": 0.9359826917490579,
+        "reranked": 0.977542861036566,
+        "grades": {
+          "blender:a": 3,
+          "blender:pro": 2,
+          "blender:basic": 1,
+          "blender:guide": 0
+        }
+      },
+      {
+        "query": "blender blade replacement",
+        "family": "blender",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "blender:acc": 3
+        }
+      },
+      {
+        "query": "blender buying guide",
+        "family": "blender",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "blender:guide": 3,
+          "blender:stock": 1
+        }
+      },
+      {
+        "query": "budget blender",
+        "family": "blender",
+        "bm25": 0.5341081833693876,
+        "reranked": 1.0,
+        "grades": {
+          "blender:basic": 3,
+          "blender:a": 2,
+          "blender:b": 1
+        }
+      },
+      {
+        "query": "desktop tripod",
+        "family": "tripod",
+        "bm25": 0.5481052239573668,
+        "reranked": 1.0,
+        "grades": {
+          "tripod:b": 3,
+          "tripod:pro": 2,
+          "tripod:basic": 1,
+          "tripod:guide": 0
+        }
+      },
+      {
+        "query": "portable camera stand",
+        "family": "tripod",
+        "bm25": 0.9499797323370371,
+        "reranked": 0.4375616689803822,
+        "grades": {
+          "tripod:a": 3,
+          "tripod:pro": 2,
+          "tripod:basic": 1,
+          "tripod:guide": 0
+        }
+      },
+      {
+        "query": "tripod mount adapter",
+        "family": "tripod",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "tripod:acc": 3
+        }
+      },
+      {
+        "query": "tripod buying guide",
+        "family": "tripod",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "tripod:guide": 3,
+          "tripod:stock": 1
+        }
+      },
+      {
+        "query": "budget tripod",
+        "family": "tripod",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "tripod:basic": 3,
+          "tripod:a": 2,
+          "tripod:b": 1
+        }
+      },
+      {
+        "query": "travel shaver",
+        "family": "shaver",
+        "bm25": 0.5341081833693876,
+        "reranked": 1.0,
+        "grades": {
+          "shaver:b": 3,
+          "shaver:pro": 2,
+          "shaver:basic": 1,
+          "shaver:guide": 0
+        }
+      },
+      {
+        "query": "wet razor",
+        "family": "shaver",
+        "bm25": 0.9261946662938199,
+        "reranked": 0.9239941662222116,
+        "grades": {
+          "shaver:a": 3,
+          "shaver:pro": 2,
+          "shaver:basic": 1,
+          "shaver:guide": 0
+        }
+      },
+      {
+        "query": "shaver replacement blade",
+        "family": "shaver",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "shaver:acc": 3
+        }
+      },
+      {
+        "query": "shaver buying guide",
+        "family": "shaver",
+        "bm25": 1.0,
+        "reranked": 1.0,
+        "grades": {
+          "shaver:guide": 3,
+          "shaver:stock": 1
+        }
+      },
+      {
+        "query": "budget shaver",
+        "family": "shaver",
+        "bm25": 0.48244471259230115,
+        "reranked": 1.0,
+        "grades": {
+          "shaver:basic": 3,
+          "shaver:a": 2,
+          "shaver:b": 1
+        }
+      }
+    ]
+  },
+  "training": {
+    "train_pairs": 1995,
+    "selected_l2": 0.001,
+    "validation_sweep": [
+      {
+        "l2": 0.001,
+        "validation_ndcg@10": 0.9715960012053303
+      },
+      {
+        "l2": 0.006,
+        "validation_ndcg@10": 0.9715960012053303
+      },
+      {
+        "l2": 0.018,
+        "validation_ndcg@10": 0.9699232743941063
+      },
+      {
+        "l2": 0.06,
+        "validation_ndcg@10": 0.9699232743941063
+      }
+    ]
+  },
+  "documents": 224,
+  "families": 32,
+  "weights": {
+    "BM25 (normalized)": 4.278184989403207,
+    "Title term coverage": 0.3202415348049974,
+    "Feature term coverage": 1.806875652240558,
+    "Exact phrase in title": 2.2582717886707613,
+    "Guide intent match": 2.290919748284043,
+    "Accessory intent match": 0.43078029741817153,
+    "Shop intent match": 3.7605271937053164,
+    "Budget price match": 3.2679378607993783,
+    "Family term match": 2.7485152572305567
+  }
+}

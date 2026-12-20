@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RankLab | Search Ranking Model</title><style>
+:root{color-scheme:dark;--bg:#11141b;--panel:#1a1f2a;--line:#3b465d;--ink:#edf2fb;--muted:#b2bdd1;--accent:#a0f1d3;--pop:#c3bcff}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 80% 0,#242a4a,transparent 58%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;min-height:100vh}main{max-width:1180px;padding:clamp(20px,5vw,55px);margin:auto}header{max-width:780px}header p{color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--accent);font-size:.78rem}h1{font-size:clamp(3.4rem,9vw,6.8rem);line-height:.84;margin:.13em 0 .26em;letter-spacing:-.085em}h2,h3,p{margin:0 0 .55em}h2{font-size:1.18rem}h3{font-size:1rem}form{display:flex;gap:10px;margin:.5rem 0}.search-box,.board{margin:1.5rem 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:clamp(12px,3vw,23px)}input,button{font:inherit;border-radius:8px;border:1px solid var(--line);padding:.58em .8em;color:var(--ink)}input{flex:1;min-width:0;background:#121721}button{background:#242e40;cursor:pointer}button:hover{border-color:var(--pop)}button.primary{background:var(--accent);color:#133128;font-weight:800}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.quick{display:flex;gap:.5rem;flex-wrap:wrap}.quick button{font-size:.88rem;padding:.3em .6em}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.metric strong{display:block;color:var(--accent);font-size:clamp(1rem,3vw,1.8rem);letter-spacing:-.045em}.metric p,.meta,small{color:var(--muted);font-size:.9rem}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.result{padding:.8rem 0;border-top:1px solid var(--line)}.result p{font-size:.94rem}.score{color:var(--pop)}.grade{display:inline-block;color:var(--accent);background:#22383a;padding:0 .4em;border-radius:5px;font-size:.79rem}.rank{color:var(--muted);font-weight:500}.signals{font-size:.83rem;color:var(--muted)}.signals summary{cursor:pointer}.signals ul{margin:.3em 0}.empty{color:var(--muted);margin:.8rem 0}.error{color:#ffc3b8}.introline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filed{min-height:1.4rem;margin-top:.45rem}footer{font-size:.9rem;color:var(--muted);margin-top:1.25rem}@media(max-width:660px){.compare{grid-template-columns:1fr}.metrics{gap:5px}.metric{padding:10px}}
+</style></head><body><main><header><div class="eyebrow">Search ranking model</div><h1>RankLab</h1><p>Compare plain keyword search against a learned product reranker. Inspect what moved and where search still falls short.</p></header>
+<section class="board" aria-label="Held-out evaluation"><div class="introline"><h2>Held-out evaluation</h2><p class="meta" id="counts">Loading benchmark…</p></div><div id="metrics" class="metrics"></div><p class="meta" id="benchmark">Synthetic catalogue and graded queries; not production search traffic.</p></section>
+<section class="panel search-box" aria-label="Search query"><label for="query"><strong>Try a search</strong></label><form id="form"><input id="query" name="q" maxlength="140" required placeholder="e.g. printer ink refill"><button class="primary" type="submit">Search</button></form><div id="examples" class="quick" aria-label="Example queries"></div><p class="meta filed" id="status" role="status" aria-live="polite"></p></section>
+<div class="compare"><section class="panel" aria-labelledby="lex"><h2 id="lex">BM25 baseline</h2><p class="meta">Orders items by lexical relevance.</p><div id="bm25"></div></section><section class="panel" aria-labelledby="l2r"><h2 id="l2r">Learned reranker</h2><p class="meta">Rescores the same candidates with learned feature weights.</p><div id="reranked"></div></section></div>
+<footer>Grades are available only for labeled benchmark queries. Feature contributions describe this model’s score, not a guarantee of relevance.</footer>
+</main><script>
+const $=id=>document.getElementById(id), make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+let current=0;
+const dec=n=>Number(n).toFixed(3);
+async function request(path,signal){const r=await fetch(path,{signal});const b=await r.json();if(!r.ok)throw new Error(b.error||'Request failed');return b;}
+function render(key,rows,grades){
+ const box=$(key);box.replaceChildren();
+ if(!rows.length)box.append(make('p','No matching candidates. Try another keyword.','empty'));
+ for(const [i,r] of rows.entries()){
+   const art=make('article',undefined,'result'),h=make('h3');
+   h.append(make('span',(i+1)+'. ','rank'),document.createTextNode(r.title));art.append(h);
+   const val=key==='bm25'?r.bm25:r.score;
+   const labels=make('p',r.kind+(r.price?' · $'+r.price:'')+' · Score '+dec(val),'score');
+   if(grades)labels.append(document.createTextNode(' '),make('span','Grade '+(grades[r.id]||0)+'/3','grade'));
+   art.append(labels,make('p',r.body,'meta'));
+   if(key==='reranked'&&r.signals.length){
+     const detail=make('details',undefined,'signals'),list=make('ul');
+     detail.append(make('summary','Score breakdown'),list);
+     for(const f of r.signals.slice().sort((a,b)=>Math.abs(b.value)-Math.abs(a.value)))list.append(make('li',f.name+': '+dec(f.value)));
+     art.append(detail);
+   }
+   box.append(art);
+ }
+}
+async function search(q){
+ const id=++current; $('status').className='meta filed';$('status').textContent='Searching…';
+ try{const result=await request('/api/search?q='+encodeURIComponent(q));if(id!==current)return;
+   render('bm25',result.bm25,result.graded?.grades);render('reranked',result.reranked,result.graded?.grades);
+   $('status').textContent=result.graded?'Held-out example · NDCG@10: '+dec(result.graded.bm25)+' baseline, '+dec(result.graded.reranked)+' reranked.':'Unlabeled query · no relevance grades available.';
+ }catch(e){if(id===current){$('status').className='error filed';$('status').textContent=e.message}}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();search($('query').value.trim())});
+for(const q of ['budget desk','projector buying guide','pillow pillowcase','cardholder for contactless card protection']){
+ const b=make('button',q);b.type='button';b.onclick=()=>{$('query').value=q;search(q)};$('examples').append(b);
+}
+request('/api/evaluation').then(e=>{
+ $('counts').textContent=e.documents+' products and related items · '+e.test.query_count+' test queries';
+ for(const [key,label] of [['ndcg@10','NDCG@10'],['mrr@10','MRR@10'],['recall@10','Recall@10']]){
+  const card=make('div',undefined,'panel metric');
+  card.append(make('p',label),make('strong',dec(e.test.bm25[key])+' → '+dec(e.test.reranked[key])));$('metrics').append(card);
+ }
+}).catch(()=>{$('counts').textContent='Evaluation unavailable.'});
+$('query').value='budget desk';search($('query').value);
+</script></body></html>
